@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "/website/static/css/main.24ee9469.css",
-    "main.js": "/website/static/js/main.844bb0d4.js",
+    "main.css": "/website/static/css/main.368af80b.css",
+    "main.js": "/website/static/js/main.daeaaeca.js",
     "static/media/Monster_Bartender_demo.mp4": "/website/static/media/Monster_Bartender_demo.7666c9db364d4e64edd0.mp4",
     "static/media/BB_demo.mp4": "/website/static/media/BB_demo.433d908694a55eccd5c0.mp4",
     "static/media/Trivia-game_demo.mp4": "/website/static/media/Trivia-game_demo.1cca67d969e141428a21.mp4",
@@ -75,7 +75,6 @@
     "static/media/mint_icecream.png": "/website/static/media/mint_icecream.a91c56d139fccf545761.png",
     "static/media/vanilla_icecream.png": "/website/static/media/vanilla_icecream.08ebbc10c4818eaa34f0.png",
     "static/media/strawberry_icecream.png": "/website/static/media/strawberry_icecream.2e85c7d88e119c607ccf.png",
-    "static/media/pixelheart.png": "/website/static/media/pixelheart.4d4ec4f36947b75a813a.png",
     "static/media/chocolate_icecream.png": "/website/static/media/chocolate_icecream.996e0f8356a520d7ce3b.png",
     "static/media/dog_unknown.png": "/website/static/media/dog_unknown.907f64b5b072be6f5418.png",
     "static/media/cat_unknown.png": "/website/static/media/cat_unknown.39a6ca86f9135d2fe22a.png",
@@ -83,11 +82,11 @@
     "static/media/MS_Sans_Serif_Bold.ttf": "/website/static/media/MS_Sans_Serif_Bold.d8e6bbaabc2eee1f8484.ttf",
     "static/media/pixel-console.png": "/website/static/media/pixel-console.de815dc9fbe8ce2a9a4a.png",
     "index.html": "/website/index.html",
-    "main.24ee9469.css.map": "/website/static/css/main.24ee9469.css.map",
-    "main.844bb0d4.js.map": "/website/static/js/main.844bb0d4.js.map"
+    "main.368af80b.css.map": "/website/static/css/main.368af80b.css.map",
+    "main.daeaaeca.js.map": "/website/static/js/main.daeaaeca.js.map"
   },
   "entrypoints": [
-    "static/css/main.24ee9469.css",
-    "static/js/main.844bb0d4.js"
+    "static/css/main.368af80b.css",
+    "static/js/main.daeaaeca.js"
   ]
 }
