@@ -7,6 +7,10 @@ import monsterThumb from '../../../images/arcade/monster-thumbnail.png';
 import bbThumb from '../../../images/project3_images/BB_menu.png';
 import triviaThumb from '../../../images/project4_images/Page1.png';
 import DiscordSim from './DiscordSim';
+import BeatBotsPlay, { BEATBOTS_ITCH, BEATBOTS_WEB_BUILD } from './BeatBots';
+import bbbThumb from '../../../images/beatbots/title.png';
+import bbbRobot from '../../../images/beatbots/robot.png';
+import bbbRank from '../../../images/beatbots/rank_s.png';
 
 /* ---------- CafeCocoa (Discord bot) ---------- */
 import cocoaThumb from '../../../images/discord_bot/welcome/bella.jpg';
@@ -144,14 +148,14 @@ function Showcase({ p, n, total }) {
         if (p.demo) {
           return (
             <>
-              <Box title="try it out! (a pretend Discord server)" deco="sparkle" pattern="stripes" className="hero-demo">
-                <p className="panel-hint">Pick a channel, then click a command. Everything happens right here, nothing is sent anywhere ♡</p>
+              <Box title={p.demoTitle} deco="sparkle" pattern="stripes" className="hero-demo">
+                {p.demoHint && <p className="panel-hint">{p.demoHint}</p>}
                 {p.demo}
-                <p className="demo-disclaimer">CafeCocoa demo, not affiliated with or endorsed by Discord.</p>
+                {p.demoNote && <p className="demo-disclaimer">{p.demoNote}</p>}
                 {p.links && <div className="link-row">{p.links}</div>}
               </Box>
               <div className="showcase-duo">
-                <Box title="about the project" deco={p.emoji} pattern="gingham">{p.overview}</Box>
+                <Box title={p.kind === 'game' ? 'about the game' : 'about the project'} deco={p.emoji} pattern="gingham">{p.overview}</Box>
                 <Box title={p.roleTitle} deco="heart" tone="lilac" pattern="dots">{p.role}</Box>
               </div>
               {factsBox}
@@ -470,12 +474,77 @@ const PROJECTS = [
     ],
   },
   {
+    facts: [['Genre', 'Rhythm'], ['Platform', 'PC'], ['Engine', 'Unity'], ['Team', '5 people'], ['Event', 'GMTK Game Jam 2024'], ['Levels', '3']],
+    stickers: ['controller', 'star', 'sparkle', 'heart', 'bow'],
+    kind: 'game', id: 'beat-bots', n: 5, title: 'Beat Bots', emoji: 'controller', thumb: bbbThumb,
+    pitch: 'Play the scales on the beat to build your robot, one part at a time.',
+    tags: ['Unity', 'Rhythm', 'Game jam', 'Team project', 'Programming + Art + Music'],
+    demo: <BeatBotsPlay />,
+    demoTitle: 'play it!',
+    links: BEATBOTS_WEB_BUILD && <a className="btn ghost" href={BEATBOTS_ITCH} target="_blank" rel="noreferrer">itch.io page ↗</a>,
+    overview: (
+      <>
+        <p>
+          A rhythm game made for the GMTK Game Jam 2024, where the theme was “Built to Scale.”
+          Notes slide down colored tracks, and you hit the matching key right on the beat. Every
+          scale you play adds a part to your robot: arms, legs, then the head.
+        </p>
+        <p>
+          Play through three levels with cutscenes in between. Each hit is judged as perfect, good,
+          ok or miss, and the results screen gives you a rank from S to D.
+        </p>
+      </>
+    ),
+    roleTitle: 'my role: code, art & music',
+    role: (
+      <p>
+        I programmed the scoring and results screen, the level manager and mouse input, and designed
+        levels. I also made art and UI, built a cutscene, added game juice, and composed music.
+      </p>
+    ),
+    sections: [
+      { label: 'How to play', icon: 'controller', content: (
+        <div className="bb-howto">
+          <ol>
+            <li>Watch the notes slide toward the line on each colored track.</li>
+            <li>Press the note's key (<kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> <kbd>F</kbd> <kbd>G</kbd>) right as it hits the line, and click the left mouse button for the drum beat.</li>
+            <li>Nail the beat to snap the next robot part into place.</li>
+            <li>Finish the song to see your rank. Can you get an S?</li>
+          </ol>
+          <div className="bb-howto-art" aria-hidden="true">
+            <div className="bb-keys">
+              {['red', 'orange', 'yellow', 'green', 'blue', 'mouse'].map((k) => (
+                <img key={k} src={require(`../../../images/beatbots/key_${k}.png`)} alt="" />
+              ))}
+            </div>
+            <div className="bb-howto-pics">
+              <img src={bbbRobot} alt="" />
+              <img src={bbbRank} alt="" />
+            </div>
+          </div>
+        </div>
+      ) },
+      { label: 'Credits', icon: 'heart', content: (
+        <Credits rows={[
+          ['Programming', ['Coco', 'Birdie', 'Julianne Lee']],
+          ['Art', ['Matt', 'Irene', 'Julianne Lee']],
+          ['UI design', 'Irene'],
+          ['Music', ['Julianne Lee', 'Soundsnap']],
+          ['Made with', 'Unity'],
+        ]} />
+      ) },
+    ],
+  },
+  {
     facts: [['Type', 'Discord bot'], ['Language', 'Python'], ['Library', 'discord.py'], ['Images', 'Pillow + easy_pil'], ['Database', 'PostgreSQL'], ['Team', 'Solo']],
     stickers: ['cake', 'cupcake', 'envelope', 'bow', 'heart'],
     kind: 'project', id: 'cafecocoa', n: 1, title: 'CafeCocoa', emoji: 'cake', thumb: cocoaThumb,
     pitch: 'A cozy café Discord bot: bake cakes, get birthday wishes, and show off your gamer ID.',
     tags: ['Python', 'discord.py', 'Pillow', 'PostgreSQL', 'Solo project', 'Art + Engineering'],
     demo: <DiscordSim />,
+    demoTitle: 'try it out! (a pretend Discord server)',
+    demoHint: 'Pick a channel, then click a command. Everything happens right here, nothing is sent anywhere ♡',
+    demoNote: 'CafeCocoa demo, not affiliated with or endorsed by Discord.',
     overview: (
       <>
         <p>

@@ -4,6 +4,8 @@ import creamistryThumbnail from '../../../images/arcade/creamistry-thumbnail.png
 import monsterThumbnail from '../../../images/arcade/monster-thumbnail.png';
 import pixelConsole from '../../../images/arcade/pixel-console.png';
 import comingSoon from '../../../images/arcade/coming-soon.png';
+import beatBotsThumbnail from '../../../images/beatbots/title.png';
+import { BEATBOTS_WEB_BUILD, BEATBOTS_ITCH, BEATBOTS_PLAY_URL } from '../projects/BeatBots';
 
 const GAMES = [
   {
@@ -20,6 +22,15 @@ const GAMES = [
     img: monsterThumbnail,
     href: 'https://jjl418.github.io/MonsterBartenderGame/',
   },
+  {
+    title: 'Beat Bots',
+    emoji: 'controller',
+    blurb: 'Play the scales on the beat to build a robot, one part at a time. A GMTK Game Jam 2024 rhythm game.',
+    img: beatBotsThumbnail,
+    href: BEATBOTS_WEB_BUILD ? BEATBOTS_PLAY_URL : BEATBOTS_ITCH,
+    cta: BEATBOTS_WEB_BUILD ? '▶ PLAY' : '⬇ DOWNLOAD',
+    external: !BEATBOTS_WEB_BUILD,
+  },
 ];
 
 function Arcade() {
@@ -32,11 +43,11 @@ function Arcade() {
 
       <div className="arcade-grid">
         {GAMES.map((g) => (
-          <a key={g.title} href={g.href} className="stamp arcade-card">
+          <a key={g.title} href={g.href} className="stamp arcade-card" {...(g.external ? { target: '_blank', rel: 'noreferrer' } : {})}>
             <div className="stamp-inner">
               <div className="arcade-thumb">
                 <img src={g.img} alt={`${g.title} screenshot`} />
-                <span className="arcade-play">▶ PLAY</span>
+                <span className="arcade-play">{g.cta || '▶ PLAY'}</span>
               </div>
               <div className="arcade-info">
                 <h2>{g.title} <Pixel name={g.emoji} size={16} /></h2>
