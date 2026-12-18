@@ -43,7 +43,6 @@
 
 .home-cake-pop {
   font-size: clamp(2.4rem, 6vw, 3.2rem);
-  transform: rotate(18deg);
   animation: bob 3s ease-in-out 0.6s infinite;
 }
 
@@ -51,3 +50,13 @@
   0%, 100% { translate: 0 0; }
   50% { translate: 0 -6px; }
 }
+
+/* sticker shelf with a candy-stripe backing */
+.home-stickers {
+  gap: 10px;
+  padding: 12px 18px;
+  border: 2px dashed var(--pink-300);
+  border-radius: 999px;
+  background: repeating-linear-gradient(-45deg, #fff 0 10px, #ffeaf4 10px 20px);
+}
+.home-cake-big, .home-cake-pop { filter: drop-shadow(0 6px 8px rgba(217, 70, 143, 0.3)); }

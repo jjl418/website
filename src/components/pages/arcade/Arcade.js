@@ -1,5 +1,5 @@
 import './Arcade.css';
-import { Lace } from '../../ui';
+import { Lace, Pixel } from '../../ui';
 import creamistryThumbnail from '../../../images/arcade/creamistry-thumbnail.png';
 import monsterThumbnail from '../../../images/arcade/monster-thumbnail.png';
 import pixelConsole from '../../../images/arcade/pixel-console.png';
@@ -8,14 +8,14 @@ import comingSoon from '../../../images/arcade/coming-soon.png';
 const GAMES = [
   {
     title: 'Creamistry',
-    emoji: '🍦',
+    emoji: 'icecream',
     blurb: 'Translate customers’ orders and serve the right ice cream before they lose patience.',
     img: creamistryThumbnail,
     href: 'https://jjl418.github.io/CreamistryGame/',
   },
   {
     title: 'Monster Bartender',
-    emoji: '🍸',
+    emoji: 'cocktail',
     blurb: 'A 2.5D horror bar: serve the right drink, or the customer gets you first.',
     img: monsterThumbnail,
     href: 'https://jjl418.github.io/MonsterBartenderGame/',
@@ -39,7 +39,7 @@ function Arcade() {
                 <span className="arcade-play">▶ PLAY</span>
               </div>
               <div className="arcade-info">
-                <h2>{g.title} {g.emoji}</h2>
+                <h2>{g.title} <Pixel name={g.emoji} size={16} /></h2>
                 <p>{g.blurb}</p>
               </div>
             </div>
@@ -50,8 +50,8 @@ function Arcade() {
           <div className="stamp-inner">
             <div className="arcade-thumb"><img src={comingSoon} alt="" /></div>
             <div className="arcade-info">
-              <h2>Coming soon ✨</h2>
-              <p>Something new is in the oven. 🧁</p>
+              <h2>Coming soon <Pixel name="sparkle" size={14} /></h2>
+              <p>Something new is in the oven. <Pixel name="cupcake" size={14} /></p>
             </div>
           </div>
         </div>

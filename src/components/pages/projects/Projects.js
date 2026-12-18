@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import './Projects.css';
-import { Box, Carousel } from '../../ui';
+import { Box, Carousel, Pixel } from '../../ui';
 import creamistryThumb from '../../../images/arcade/creamistry-thumbnail.png';
 import monsterThumb from '../../../images/arcade/monster-thumbnail.png';
 import bbThumb from '../../../images/project3_images/BB_menu.png';
@@ -100,20 +100,20 @@ function Showcase({ p }) {
     <article className="showcase" id={p.id}>
       <header className="showcase-header">
         <span className="project-num">Project {p.n} of 4</span>
-        <h2 className="project-title">{p.title} {p.emoji}</h2>
+        <h2 className="project-title">{p.title} <Pixel name={p.emoji} size={40} /></h2>
         <p className="project-pitch">{p.pitch}</p>
         <ul className="chips">{p.tags.map((t) => <li key={t}>{t}</li>)}</ul>
       </header>
 
       {(() => {
         const factsBox = (
-          <Box title="quick facts" deco="⭐" tone="lilac" className={`hero-facts ${p.portrait ? '' : 'strip'}`}>
+          <Box title="quick facts" deco="star" tone="lilac" pattern="check" className={`hero-facts ${p.portrait ? '' : 'strip'}`}>
             <dl className="facts">
               {p.facts.map(([k, v]) => (
                 <div key={k} className="fact"><dt>{k}</dt><dd>{v}</dd></div>
               ))}
             </dl>
-            <div className="facts-stickers" aria-hidden="true">{p.stickers.join(' ')}</div>
+            <div className="facts-stickers" aria-hidden="true">{p.stickers.map((n, i) => <Pixel key={i} name={n} px={2} />)}</div>
           </Box>
         );
         const tabs = (
@@ -127,7 +127,7 @@ function Showcase({ p }) {
                   className={`btn ${open === s.label ? 'active' : 'ghost'}`}
                   onClick={() => setOpen(s.label)}
                 >
-                  {s.label}
+                  <Pixel name={s.icon} size={14} /> {s.label}
                 </button>
               ))}
             </div>
@@ -140,15 +140,15 @@ function Showcase({ p }) {
           <>
             <div className={`showcase-hero ${p.portrait ? 'is-portrait' : ''}`}>
               <div className="hero-left">
-                <Box title="demo video" deco="🎬" className="hero-video">
+                <Box title="demo video" deco="controller" pattern="stripes" className="hero-video">
                   <Video src={p.video} label={`${p.title} demo`} portrait={p.portrait} poster={p.poster} />
                   {p.links && <div className="link-row">{p.links}</div>}
                 </Box>
                 {p.portrait && factsBox}
               </div>
               <div className="hero-info">
-                <Box title="about the game" deco={p.emoji}>{p.overview}</Box>
-                <Box title={p.roleTitle} deco="♡" tone="lilac">
+                <Box title="about the game" deco={p.emoji} pattern="gingham">{p.overview}</Box>
+                <Box title={p.roleTitle} deco="heart" tone="lilac" pattern="dots">
                   {p.role}
                 </Box>
                 {/* tall phone videos leave room on the right: put the extras there */}
@@ -257,8 +257,8 @@ function MonsterCharacters() {
 const PROJECTS = [
   {
     facts: [['Genre', 'Restaurant sim'], ['Platform', 'Mobile'], ['Engine', 'Unity'], ['Team', 'Solo'], ['Levels', '3'], ['Art', 'Procreate']],
-    stickers: ['🍦', '🐰', '🍓', '🍨', '💗'],
-    id: 'creamistry', n: 1, title: 'Creamistry', emoji: '🍦', thumb: creamistryThumb,
+    stickers: ['icecream', 'bunny', 'strawberry', 'cupcake', 'heart'],
+    id: 'creamistry', n: 1, title: 'Creamistry', emoji: 'icecream', thumb: creamistryThumb,
     pitch: 'Serve ice cream to customers who don\u2019t speak your language.',
     tags: ['Unity', 'Mobile', 'Solo project', 'Art + Engineering'],
     video: p1_video, portrait: true, poster: 3,
@@ -273,15 +273,15 @@ const PROJECTS = [
     roleTitle: 'my role: everything!',
     role: <p>Solo project: I made all of the art in Procreate and engineered the game in Unity.</p>,
     sections: [
-      { label: '📸 Gallery', content: (
+      { label: 'Gallery', icon: 'sparkle', content: (
         <Carousel
           images={['creamistry_menu', 'creamistry_gameplay1', 'creamistry_gameplay2', 'next_level', 'win', 'lose', 'tutorial1', 'tutorial2', 'tutorial3']
             .map((f) => require(`../../../images/project1_images/${f}.png`))}
           alt="Creamistry screenshot"
         />
       ) },
-      { label: '🐾 Characters', content: <CreamistryCharacters /> },
-      { label: '🎵 Credits', content: (
+      { label: 'Characters', icon: 'bunny', content: <CreamistryCharacters /> },
+      { label: 'Credits', icon: 'heart', content: (
         <div className="credits-wrap">
           <Credits rows={[
             ['Artist', 'Julianne Lee'], ['Engineering', 'Julianne Lee'],
@@ -295,8 +295,8 @@ const PROJECTS = [
   },
   {
     facts: [['Genre', 'Horror restaurant'], ['Style', '2.5D'], ['Engine', 'Unity'], ['Team', 'With Berklee musicians'], ['Course', 'CTIN 489'], ['Art', 'Procreate']],
-    stickers: ['🍸', '💀', '🕯️', '📖', '🖤'],
-    id: 'monster-bartender', n: 2, title: 'Monster Bartender', emoji: '🍸', thumb: monsterThumb,
+    stickers: ['cocktail', 'ghost', 'book', 'star', 'heart'],
+    id: 'monster-bartender', n: 2, title: 'Monster Bartender', emoji: 'cocktail', thumb: monsterThumb,
     pitch: 'Mix the right drink, or the customer gets you first.',
     tags: ['Unity', '2.5D', 'Horror', 'Team project', 'Artist'],
     video: p2_video,
@@ -316,8 +316,8 @@ const PROJECTS = [
       </p>
     ),
     sections: [
-      { label: '💀 Characters', content: <MonsterCharacters /> },
-      { label: '📸 Gallery', content: (
+      { label: 'Characters', icon: 'ghost', content: <MonsterCharacters /> },
+      { label: 'Gallery', icon: 'sparkle', content: (
         <Carousel
           images={[
             require('../../../images/project2_images/mb_menu.png'),
@@ -327,7 +327,7 @@ const PROJECTS = [
           alt="Monster Bartender screenshot"
         />
       ) },
-      { label: '🎵 Credits', content: (
+      { label: 'Credits', icon: 'heart', content: (
         <Credits rows={[
           ['Artist', 'Julianne Lee'], ['Engineering', 'Birdie Barr'],
           ['Sound producer', 'Moodin Jang'], ['Composers', ['Johnny Ho', 'Diego Gomez']],
@@ -339,8 +339,8 @@ const PROJECTS = [
   },
   {
     facts: [['Genre', 'AR co-op party'], ['Platform', 'iOS'], ['Engine', 'Unity'], ['My role', 'Art Director'], ['Type', 'USC capstone']],
-    stickers: ['💣', '💥', '📱', '🎉', '💗'],
-    id: 'bomb-buddies', n: 3, title: 'Bomb Buddies', emoji: '💣', thumb: bbThumb,
+    stickers: ['bomb', 'sparkle', 'controller', 'star', 'heart'],
+    id: 'bomb-buddies', n: 3, title: 'Bomb Buddies', emoji: 'bomb', thumb: bbThumb,
     pitch: 'An AR party game where your phone might "explode."',
     tags: ['AR', 'Mobile', 'Co-op party game', 'Art Director', 'USC Capstone'],
     video: p3_video,
@@ -362,12 +362,12 @@ const PROJECTS = [
     ),
     links: (
       <>
-        <a className="btn" href="https://apps.apple.com/us/app/bomb-buddies-usc-games/id6443524416" target="_blank" rel="noreferrer">📱 App Store ↗</a>
-        <a className="btn ghost" href={pub('Bomb Buddies Credits.pdf')} download>📄 Full credits</a>
+        <a className="btn" href="https://apps.apple.com/us/app/bomb-buddies-usc-games/id6443524416" target="_blank" rel="noreferrer">App Store ↗</a>
+        <a className="btn ghost" href={pub('Bomb Buddies Credits.pdf')} download>Full credits</a>
       </>
     ),
     sections: [
-      { label: '📸 Gallery', content: (
+      { label: 'Gallery', icon: 'sparkle', content: (
         <Carousel
           images={['BB_menu', 'BB_party_mode', 'BB_drawing_shapes', 'BB_bomb', 'BB_bestbuddies', 'BB_win', 'BB_lose']
             .map((f) => require(`../../../images/project3_images/${f}.png`))}
@@ -383,7 +383,7 @@ const PROJECTS = [
           alt="Bomb Buddies screenshot"
         />
       ) },
-      { label: '✏️ Concept art', content: (
+      { label: 'Concept art', icon: 'palette', content: (
         <div className="concept-grid">
           <figure>
             <img src={bb_concept} alt="Bomb Buddies concept art" />
@@ -399,7 +399,7 @@ const PROJECTS = [
           </figure>
         </div>
       ) },
-      { label: '📱 Download', content: (
+      { label: 'Download', icon: 'envelope', content: (
         <div className="qr-row">
           <img src={qr_image} className="qr" alt="QR code for Bomb Buddies on the App Store" />
           <p>Scan to get Bomb Buddies on the App Store, or use the button above.</p>
@@ -409,8 +409,8 @@ const PROJECTS = [
   },
   {
     facts: [['Genre', 'Trivia'], ['Platform', 'Web'], ['Stack', 'React + MongoDB'], ['Modes', 'Single & multiplayer'], ['Team', '6 engineers']],
-    stickers: ['❓', '🧠', '💻', '⭐', '💗'],
-    id: 'trivia-game', n: 4, title: 'Trivia Game', emoji: '❓', thumb: triviaThumb,
+    stickers: ['star', 'book', 'controller', 'sparkle', 'heart'],
+    id: 'trivia-game', n: 4, title: 'Trivia Game', emoji: 'star', thumb: triviaThumb,
     pitch: 'A head-to-head trivia race built for the web.',
     tags: ['React', 'MongoDB', 'Web', 'Team project', 'Engineer'],
     video: p4_video,
@@ -430,16 +430,16 @@ const PROJECTS = [
     ),
     links: (
       <>
-        <a className="btn" href="https://github.com/yashvijaju/trivia-game" target="_blank" rel="noreferrer">💻 GitHub ↗</a>
-        <a className="btn ghost" href={pub('Technical Specifications.pdf')} download>📄 Tech spec</a>
-        <a className="btn ghost" href={pub('Design.pdf')} download>📄 Design doc</a>
+        <a className="btn" href="https://github.com/yashvijaju/trivia-game" target="_blank" rel="noreferrer">GitHub ↗</a>
+        <a className="btn ghost" href={pub('Technical Specifications.pdf')} download>Tech spec</a>
+        <a className="btn ghost" href={pub('Design.pdf')} download>Design doc</a>
       </>
     ),
     sections: [
-      { label: '🖼️ Presentation', content: (
+      { label: 'Presentation', icon: 'book', content: (
         <Carousel images={range(14, (i) => require(`../../../images/project4_images/Page${i}.png`))} alt="Presentation slide" />
       ) },
-      { label: '👩‍💻 Credits', content: (
+      { label: 'Credits', icon: 'heart', content: (
         <Credits rows={[
           ['Engineers', ['Julianne Lee', 'Aneesh Sanghai', 'Unnati Goyal', 'Vaibhav Rungta', 'Will Wei', 'Yashvi Jaju']],
         ]} />
@@ -462,7 +462,7 @@ function Projects() {
 
   return (
     <main className="page projects">
-      <h1 className="page-heading">Projects 💌</h1>
+      <h1 className="page-heading">Projects <Pixel name="envelope" size={36} /></h1>
 
       <nav className="project-picker" aria-label="Choose a project">
         {PROJECTS.map((p) => (
@@ -474,7 +474,7 @@ function Projects() {
           >
             <span className="stamp-inner">
               <img src={p.thumb} alt="" />
-              <span className="picker-name">{p.title} {p.emoji}</span>
+              <span className="picker-name">{p.title} <Pixel name={p.emoji} size={14} /></span>
             </span>
           </button>
         ))}

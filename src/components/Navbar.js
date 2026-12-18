@@ -3,7 +3,6 @@ import './Navbar.css';
 import { Link, NavLink } from 'react-router-dom';
 import MenuIcon from '@mui/icons-material/Menu';
 import CloseIcon from '@mui/icons-material/Close';
-import pixelheart from '../images/decor/pixelheart.png';
 
 const LINKS = [
   { to: '/', label: 'Home', end: true },
@@ -25,7 +24,6 @@ function Navbar() {
       <div className="navbar-box">
         <Link to="/" className="navbar-brand" onClick={close}>
           <span>Julianne Lee</span>
-          <img src={pixelheart} className="navbar-heart" alt="" />
         </Link>
 
         <button

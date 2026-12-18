@@ -1,8 +1,8 @@
 import { useTypewriter, Cursor } from 'react-simple-typewriter';
-import { Stickers } from '../../ui';
+import { Stickers, Pixel } from '../../ui';
 import './Heading.css';
 
-const STICKERS = ['🎀', '🍓', '🧁', '💗', '🍰', '⭐', '🍬', '🌸', '💌', '🎮', '🍡', '✨', '🐰', '🎀'];
+const STICKERS = ['bow', 'strawberry', 'cupcake', 'heart', 'icecream', 'star', 'candy', 'flower', 'envelope', 'controller', 'mushroom', 'sparkle', 'bunny', 'bow'];
 
 function Heading() {
   const [text] = useTypewriter({
@@ -21,10 +21,10 @@ function Heading() {
           <Cursor cursorStyle="♡" />
         </h1>
         <p className="home-tagline">⋆˚✿˖° game developer &amp; tech artist °˖✿˚⋆</p>
-        <Stickers items={STICKERS} className="home-stickers" />
+        <Stickers items={STICKERS} px={3} className="home-stickers" />
         <div className="home-cake" aria-hidden="true">
-          <span className="home-cake-big">🎂</span>
-          <span className="home-cake-pop">🍭</span>
+          <span className="home-cake-big"><Pixel name="cake" px={6} /></span>
+          <span className="home-cake-pop"><Pixel name="mushroom" px={6} /></span>
         </div>
       </div>
     </main>

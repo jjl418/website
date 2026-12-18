@@ -1,25 +1,28 @@
 import React, { useState } from 'react';
+import { Pixel, isSprite } from './pixel';
+
+export { Pixel };
 
 /** Myspace-style box with a striped pink title bar. */
-export function Box({ title, deco = '♡ ˚｡⋆', tone, className = '', children, as: Tag = 'section' }) {
+export function Box({ title, deco = 'heart', tone, pattern, className = '', children, as: Tag = 'section' }) {
   return (
     <Tag className={`box ${className}`}>
       {title && (
         <h2 className={`box-title ${tone || ''}`}>
           <span>{title}</span>
-          <span className="box-deco" aria-hidden="true">{deco}</span>
+          <span className="box-deco" aria-hidden="true">{isSprite(deco) ? <Pixel name={deco} size={16} /> : deco}</span>
         </h2>
       )}
-      <div className="box-body">{children}</div>
+      <div className={`box-body ${pattern ? `pat-${pattern}` : ''}`}>{children}</div>
     </Tag>
   );
 }
 
 /** Row of decorative emoji stickers. */
-export function Stickers({ items, className = '' }) {
+export function Stickers({ items, className = '', px = 2 }) {
   return (
     <div className={`stickers ${className}`} aria-hidden="true">
-      {items.map((s, i) => <span key={i}>{s}</span>)}
+      {items.map((s, i) => <span key={i}>{isSprite(s) ? <Pixel name={s} px={px} /> : s}</span>)}
     </div>
   );
 }
@@ -63,7 +66,7 @@ export function Carousel({ images, captions, alt = '' }) {
 export function Footer() {
   return (
     <footer className="footer">
-      ⋆˚｡⋆୨୧˚ made with ♡ by Julianne Lee · {new Date().getFullYear()} ˚୨୧⋆｡˚⋆
+      <Pixel name="bow" size={14} /> made with <Pixel name="heart" size={12} /> by Julianne Lee · {new Date().getFullYear()} <Pixel name="bow" size={14} />
     </footer>
   );
 }

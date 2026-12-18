@@ -1,15 +1,15 @@
 import React, { useState } from 'react';
 import './Art.css';
-import { Lace } from '../../ui';
+import { Lace, Pixel } from '../../ui';
 
 const ART = {
-  '2D art 🖍️': [
+  '2D art': [
     { src: require('../../../images/art_images/hand study.png'), title: 'Hand study' },
     { src: require('../../../images/art_images/anime face.jpg'), title: 'Face study' },
     { src: require('../../../images/art_images/character.jpg'), title: 'Character' },
     { src: require('../../../images/project2_images/mb_gameplay.png'), title: 'Monster Bartender scene' },
   ],
-  '3D art 🧊': [
+  '3D art': [
     { src: require('../../../images/art_images/room.png'), title: 'Room' },
   ],
 };
@@ -21,7 +21,7 @@ function Art() {
 
   return (
     <main className="page art">
-      <h1 className="page-heading">Art Gallery 🎨</h1>
+      <h1 className="page-heading">Art Gallery <Pixel name="palette" size={40} /></h1>
       <p className="page-sub">˚‧｡⋆ click any piece to see it bigger ⋆｡‧˚</p>
 
       <div className="art-tabs" role="tablist">
@@ -33,7 +33,7 @@ function Art() {
             className={`btn ${tab === t ? 'active' : 'ghost'}`}
             onClick={() => setTab(t)}
           >
-            {t}
+            <Pixel name={t === '2D art' ? 'palette' : 'star'} size={14} /> {t}
           </button>
         ))}
       </div>

@@ -314,3 +314,22 @@
 .hero-video .link-row .btn { padding: 6px 10px; font-size: 0.72rem; }
 .hero-info > .box:last-child { display: flex; flex-direction: column; }
 .hero-info > .box:last-child > .box-body { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+
+/* gingham band behind the project picker */
+.project-picker {
+  padding: 22px;
+  border: 2px dashed var(--pink-300);
+  border-radius: 14px;
+  background:
+    linear-gradient(90deg, rgba(255, 173, 211, 0.3) 50%, transparent 0) 0 0 / 22px 22px,
+    linear-gradient(rgba(255, 173, 211, 0.3) 50%, transparent 0) 0 0 / 22px 22px,
+    #fff6fa;
+}
+.facts-stickers { display: flex; justify-content: center; gap: 10px; letter-spacing: 0; }
+.hero-facts.strip .facts-stickers { gap: 8px; }
+.showcase-tabs .btn { gap: 6px; }
+
+/* unselected monsters go pinkscale, like the project picker */
+.monster-tile img, .monster-tile video { filter: grayscale(1) sepia(0.7) hue-rotate(285deg) saturate(2.2) brightness(1.08) contrast(0.9); transition: filter 0.25s; }
+.monster-tile:hover img, .monster-tile:hover video,
+.monster-tile.active img, .monster-tile.active video { filter: none; }
