@@ -1,11 +1,10 @@
 {
   "files": {
-    "main.css": "/website/static/css/main.fc4152b7.css",
-    "main.js": "/website/static/js/main.6721db65.js",
+    "main.css": "/website/static/css/main.24ee9469.css",
+    "main.js": "/website/static/js/main.844bb0d4.js",
     "static/media/Monster_Bartender_demo.mp4": "/website/static/media/Monster_Bartender_demo.7666c9db364d4e64edd0.mp4",
     "static/media/BB_demo.mp4": "/website/static/media/BB_demo.433d908694a55eccd5c0.mp4",
     "static/media/Trivia-game_demo.mp4": "/website/static/media/Trivia-game_demo.1cca67d969e141428a21.mp4",
-    "static/media/p1_demo_video.mp4": "/website/static/media/p1_demo_video.6ac430f25c84f3587749.mp4",
     "static/media/samurai.png": "/website/static/media/samurai.5d6ba1ab9a21475f0f98.png",
     "static/media/statue.png": "/website/static/media/statue.519be68411b38835189e.png",
     "static/media/chad.png": "/website/static/media/chad.79af032e696311daed0e.png",
@@ -16,6 +15,7 @@
     "static/media/BB_bomb.png": "/website/static/media/BB_bomb.0c230b9e68a2e3221541.png",
     "static/media/mb_menu.png": "/website/static/media/mb_menu.9b1842769e5acf2dca99.png",
     "static/media/BB_drawing_shapes.png": "/website/static/media/BB_drawing_shapes.dc80490fea1a1d842f46.png",
+    "static/media/p1_demo_video.mp4": "/website/static/media/p1_demo_video.80b832f7146c62a377ce.mp4",
     "static/media/room.png": "/website/static/media/room.a1e5c7ec948b81366c4d.png",
     "static/media/BB_concept.png": "/website/static/media/BB_concept.ab282702a396fbdddcef.png",
     "static/media/BB_menu.png": "/website/static/media/BB_menu.4d09da0508d071f806aa.png",
@@ -71,8 +71,6 @@
     "static/media/dog.png": "/website/static/media/dog.cc6f92ee4ba8da777295.png",
     "static/media/rat.png": "/website/static/media/rat.e5c6c779d235ea41d6a4.png",
     "static/media/cat.png": "/website/static/media/cat.3f52e04b272d5434fbe1.png",
-    "static/media/next_icon.png": "/website/static/media/next_icon.e26477ed4cf8d47a6f4d.png",
-    "static/media/prev_icon.png": "/website/static/media/prev_icon.988f9544d891b5cdab60.png",
     "static/media/rat_unknown.png": "/website/static/media/rat_unknown.3d6a9b885e2df5b9c985.png",
     "static/media/mint_icecream.png": "/website/static/media/mint_icecream.a91c56d139fccf545761.png",
     "static/media/vanilla_icecream.png": "/website/static/media/vanilla_icecream.08ebbc10c4818eaa34f0.png",
@@ -85,11 +83,11 @@
     "static/media/MS_Sans_Serif_Bold.ttf": "/website/static/media/MS_Sans_Serif_Bold.d8e6bbaabc2eee1f8484.ttf",
     "static/media/pixel-console.png": "/website/static/media/pixel-console.de815dc9fbe8ce2a9a4a.png",
     "index.html": "/website/index.html",
-    "main.fc4152b7.css.map": "/website/static/css/main.fc4152b7.css.map",
-    "main.6721db65.js.map": "/website/static/js/main.6721db65.js.map"
+    "main.24ee9469.css.map": "/website/static/css/main.24ee9469.css.map",
+    "main.844bb0d4.js.map": "/website/static/js/main.844bb0d4.js.map"
   },
   "entrypoints": [
-    "static/css/main.fc4152b7.css",
-    "static/js/main.6721db65.js"
+    "static/css/main.24ee9469.css",
+    "static/js/main.844bb0d4.js"
   ]
 }
