@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "/website/static/css/main.a69055ea.css",
-    "main.js": "/website/static/js/main.b027d497.js",
+    "main.css": "/website/static/css/main.8f726acd.css",
+    "main.js": "/website/static/js/main.927ccf06.js",
     "static/media/Monster_Bartender_demo.mp4": "/website/static/media/Monster_Bartender_demo.7666c9db364d4e64edd0.mp4",
     "static/media/BB_demo.mp4": "/website/static/media/BB_demo.433d908694a55eccd5c0.mp4",
     "static/media/Trivia-game_demo.mp4": "/website/static/media/Trivia-game_demo.1cca67d969e141428a21.mp4",
@@ -46,6 +46,8 @@
     "static/media/anime face.jpg": "/website/static/media/anime face.22c618ebd52065980200.jpg",
     "static/media/next_level.png": "/website/static/media/next_level.7190357f5bd6f3c681e0.png",
     "static/media/creamistry-thumbnail.png": "/website/static/media/creamistry-thumbnail.fc52cc22eb0ccac4db88.png",
+    "static/media/robot.png": "/website/static/media/robot.a653255e7a16fe67fa67.png",
+    "static/media/title.png": "/website/static/media/title.801d78efaa359d3b0eef.png",
     "static/media/HindSiliguri-SemiBold.ttf": "/website/static/media/HindSiliguri-SemiBold.df66c91c11405cf024b6.ttf",
     "static/media/HindSiliguri.ttf": "/website/static/media/HindSiliguri.a76f7b2fbd3c1933c1c4.ttf",
     "static/media/Page5.png": "/website/static/media/Page5.d8e47ffbd4435b5798e8.png",
@@ -95,6 +97,7 @@
     "static/media/bot_avatar.png": "/website/static/media/bot_avatar.68b5ffd1bc004086878c.png",
     "static/media/decor2.png": "/website/static/media/decor2.5f89d3283b21e561328b.png",
     "static/media/bakery.png": "/website/static/media/bakery.15031bb60ccb304e7867.png",
+    "static/media/rank_s.png": "/website/static/media/rank_s.3e9563cba58ff32dd731.png",
     "static/media/decor3.png": "/website/static/media/decor3.0ee047cb9d4087b9e39a.png",
     "static/media/decor1.png": "/website/static/media/decor1.3ee7b930e889e0845939.png",
     "static/media/Sintony-Bold.ttf": "/website/static/media/Sintony-Bold.f427bbd2d87e19510b30.ttf",
@@ -115,11 +118,11 @@
     "static/media/pixel-console.png": "/website/static/media/pixel-console.de815dc9fbe8ce2a9a4a.png",
     "static/media/icing3.png": "/website/static/media/icing3.aeae3e8ae97f7134d703.png",
     "index.html": "/website/index.html",
-    "main.a69055ea.css.map": "/website/static/css/main.a69055ea.css.map",
-    "main.b027d497.js.map": "/website/static/js/main.b027d497.js.map"
+    "main.8f726acd.css.map": "/website/static/css/main.8f726acd.css.map",
+    "main.927ccf06.js.map": "/website/static/js/main.927ccf06.js.map"
   },
   "entrypoints": [
-    "static/css/main.a69055ea.css",
-    "static/js/main.b027d497.js"
+    "static/css/main.8f726acd.css",
+    "static/js/main.927ccf06.js"
   ]
 }
