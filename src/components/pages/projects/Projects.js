@@ -1,10 +1,15 @@
 import React, { useState } from 'react';
 import './Projects.css';
+import { useSearchParams } from 'react-router-dom';
 import { Box, Carousel, Pixel } from '../../ui';
 import creamistryThumb from '../../../images/arcade/creamistry-thumbnail.png';
 import monsterThumb from '../../../images/arcade/monster-thumbnail.png';
 import bbThumb from '../../../images/project3_images/BB_menu.png';
 import triviaThumb from '../../../images/project4_images/Page1.png';
+import DiscordSim from './DiscordSim';
+
+/* ---------- CafeCocoa (Discord bot) ---------- */
+import cocoaThumb from '../../../images/discord_bot/welcome/bella.jpg';
 
 /* ---------- Project 1: Creamistry ---------- */
 import p1_video from '../../../videos/p1_demo_video.mp4';
@@ -91,7 +96,7 @@ function Video({ src, label, portrait, poster = 2, crop }) {
  *   hero  : demo video | overview + my role + links
  *   tabs  : Gallery / extras / Credits  (only one open at a time = tidy)
  */
-function Showcase({ p }) {
+function Showcase({ p, n, total }) {
   const sections = p.sections;
   const [open, setOpen] = useState(sections[0].label);
   const current = sections.find((s) => s.label === open);
@@ -99,7 +104,7 @@ function Showcase({ p }) {
   return (
     <article className="showcase" id={p.id}>
       <header className="showcase-header">
-        <span className="project-num">Project {p.n} of 4</span>
+        {total > 1 && <span className="project-num">{p.kind === 'game' ? 'Game' : 'Project'} {n} of {total}</span>}
         <h2 className="project-title">{p.title} <Pixel name={p.emoji} size={40} /></h2>
         <p className="project-pitch">{p.pitch}</p>
         <ul className="chips">{p.tags.map((t) => <li key={t}>{t}</li>)}</ul>
@@ -136,6 +141,24 @@ function Showcase({ p }) {
             </div>
           </div>
         );
+        if (p.demo) {
+          return (
+            <>
+              <Box title="try it out! (a pretend Discord server)" deco="sparkle" pattern="stripes" className="hero-demo">
+                <p className="panel-hint">Pick a channel, then click a command. Everything happens right here, nothing is sent anywhere ♡</p>
+                {p.demo}
+                <p className="demo-disclaimer">CafeCocoa demo, not affiliated with or endorsed by Discord.</p>
+                {p.links && <div className="link-row">{p.links}</div>}
+              </Box>
+              <div className="showcase-duo">
+                <Box title="about the project" deco={p.emoji} pattern="gingham">{p.overview}</Box>
+                <Box title={p.roleTitle} deco="heart" tone="lilac" pattern="dots">{p.role}</Box>
+              </div>
+              {factsBox}
+              {tabs}
+            </>
+          );
+        }
         return (
           <>
             <div className={`showcase-hero ${p.portrait ? 'is-portrait' : ''}`}>
@@ -147,7 +170,7 @@ function Showcase({ p }) {
                 {p.portrait && factsBox}
               </div>
               <div className="hero-info">
-                <Box title="about the game" deco={p.emoji} pattern="gingham">{p.overview}</Box>
+                <Box title={p.kind === 'game' ? 'about the game' : 'about the project'} deco={p.emoji} pattern="gingham">{p.overview}</Box>
                 <Box title={p.roleTitle} deco="heart" tone="lilac" pattern="dots">
                   {p.role}
                 </Box>
@@ -258,7 +281,7 @@ const PROJECTS = [
   {
     facts: [['Genre', 'Restaurant sim'], ['Platform', 'Mobile'], ['Engine', 'Unity'], ['Team', 'Solo'], ['Levels', '3'], ['Art', 'Procreate']],
     stickers: ['icecream', 'bunny', 'strawberry', 'cupcake', 'heart'],
-    id: 'creamistry', n: 1, title: 'Creamistry', emoji: 'icecream', thumb: creamistryThumb,
+    kind: 'game', id: 'creamistry', n: 1, title: 'Creamistry', emoji: 'icecream', thumb: creamistryThumb,
     pitch: 'Serve ice cream to customers who don\u2019t speak your language.',
     tags: ['Unity', 'Mobile', 'Solo project', 'Art + Engineering'],
     video: p1_video, portrait: true, poster: 3,
@@ -296,7 +319,7 @@ const PROJECTS = [
   {
     facts: [['Genre', 'Horror restaurant'], ['Style', '2.5D'], ['Engine', 'Unity'], ['Team', 'With Berklee musicians'], ['Course', 'CTIN 489'], ['Art', 'Procreate']],
     stickers: ['cocktail', 'ghost', 'book', 'star', 'heart'],
-    id: 'monster-bartender', n: 2, title: 'Monster Bartender', emoji: 'cocktail', thumb: monsterThumb,
+    kind: 'game', id: 'monster-bartender', n: 2, title: 'Monster Bartender', emoji: 'cocktail', thumb: monsterThumb,
     pitch: 'Mix the right drink, or the customer gets you first.',
     tags: ['Unity', '2.5D', 'Horror', 'Team project', 'Artist'],
     video: p2_video,
@@ -340,7 +363,7 @@ const PROJECTS = [
   {
     facts: [['Genre', 'AR co-op party'], ['Platform', 'iOS'], ['Engine', 'Unity'], ['My role', 'Art Director'], ['Type', 'USC capstone']],
     stickers: ['bomb', 'sparkle', 'controller', 'star', 'heart'],
-    id: 'bomb-buddies', n: 3, title: 'Bomb Buddies', emoji: 'bomb', thumb: bbThumb,
+    kind: 'game', id: 'bomb-buddies', n: 3, title: 'Bomb Buddies', emoji: 'bomb', thumb: bbThumb,
     pitch: 'An AR party game where your phone might "explode."',
     tags: ['AR', 'Mobile', 'Co-op party game', 'Art Director', 'USC Capstone'],
     video: p3_video,
@@ -410,7 +433,7 @@ const PROJECTS = [
   {
     facts: [['Genre', 'Trivia'], ['Platform', 'Web'], ['Stack', 'React + MongoDB'], ['Modes', 'Single & multiplayer'], ['Team', '6 engineers']],
     stickers: ['star', 'book', 'controller', 'sparkle', 'heart'],
-    id: 'trivia-game', n: 4, title: 'Trivia Game', emoji: 'star', thumb: triviaThumb,
+    kind: 'game', id: 'trivia-game', n: 4, title: 'Trivia Game', emoji: 'star', thumb: triviaThumb,
     pitch: 'A head-to-head trivia race built for the web.',
     tags: ['React', 'MongoDB', 'Web', 'Team project', 'Engineer'],
     video: p4_video,
@@ -446,14 +469,101 @@ const PROJECTS = [
       ) },
     ],
   },
+  {
+    facts: [['Type', 'Discord bot'], ['Language', 'Python'], ['Library', 'discord.py'], ['Images', 'Pillow + easy_pil'], ['Database', 'PostgreSQL'], ['Team', 'Solo']],
+    stickers: ['cake', 'cupcake', 'envelope', 'bow', 'heart'],
+    kind: 'project', id: 'cafecocoa', n: 1, title: 'CafeCocoa', emoji: 'cake', thumb: cocoaThumb,
+    pitch: 'A cozy café Discord bot: bake cakes, get birthday wishes, and show off your gamer ID.',
+    tags: ['Python', 'discord.py', 'Pillow', 'PostgreSQL', 'Solo project', 'Art + Engineering'],
+    demo: <DiscordSim />,
+    overview: (
+      <>
+        <p>
+          CafeCocoa is a Discord bot that makes images for a server. It greets new members
+          with a welcome banner, and lets members bake a cake layer by layer. On a member's
+          birthday, the character they picked brings them that cake. Members can also make
+          gamer ID cards to share their in-game info.
+        </p>
+        <p>
+          Every image is built on the fly: the bot stacks transparent art layers and then draws
+          each member's avatar, username and details on top.
+        </p>
+      </>
+    ),
+    roleTitle: 'my role: everything!',
+    role: (
+      <p>
+        Solo project: I drew the characters, banners, cake pieces and ID card designs, and
+        programmed the bot in Python, from slash commands and the database to image
+        generation and birthday scheduling.
+      </p>
+    ),
+    sections: [
+      { label: 'Commands', icon: 'book', content: (
+        <dl className="command-list">
+          {[
+            ['/bake_cake', 'Five picks (flavor, icing, decor, candle, banner), each shown as a preview with buttons. The layers are combined into one cake.'],
+            ['/show_cake', 'Posts your saved cake for the whole channel.'],
+            ['/setup_birthday', 'Pick a character, then enter your birthday and UTC offset.'],
+            ['/test_birthday', 'Preview your birthday card without waiting for the day.'],
+            ['/register', 'Answer a few questions and upload a picture for your ID card.'],
+            ['/customize_id', 'Choose from the bakery, coquette and mint card designs.'],
+            ['/id @user', "Draws and posts anyone's ID card."],
+            ['/update_…', 'Change any single field on your ID (username, game, pronouns and more).'],
+            ['/set_welcome_channel', 'Server admins choose where welcome, goodbye and birthday messages go.'],
+          ].map(([k, v]) => (
+            <React.Fragment key={k}><dt><code>{k}</code></dt><dd>{v}</dd></React.Fragment>
+          ))}
+        </dl>
+      ) },
+      { label: 'Art', icon: 'palette', content: (
+        <Carousel
+          images={[
+            ...['ace', 'bella', 'cece', 'doris'].map((c) => require(`../../../images/discord_bot/welcome_demo_${c}.jpg`)),
+            ...['ace', 'bella', 'cece', 'doris'].map((c) => require(`../../../images/discord_bot/birthday/${c}.jpg`)),
+            ...['coquette', 'bakery', 'mint'].map((b) => require(`../../../images/discord_bot/id/${b}.png`)),
+          ]}
+          captions={[
+            'Welcome banner: Ace', 'Welcome banner: Bella', 'Welcome banner: Cece', 'Welcome banner: Doris',
+            'Birthday card: Ace', 'Birthday card: Bella', 'Birthday card: Cece', 'Birthday card: Doris',
+            'ID card: coquette', 'ID card: bakery', 'ID card: mint',
+          ]}
+          alt="CafeCocoa art"
+        />
+      ) },
+      { label: 'How it works', icon: 'sparkle', content: (
+        <ul className="how-list">
+          <li><strong>Layered images:</strong> the cake pieces are same-size transparent PNGs that Pillow stacks with <code>alpha_composite</code>. The results are cropped into thumbnails for the choice buttons and cached when the bot starts.</li>
+          <li><strong>Personalised cards:</strong> avatars are downloaded, cropped into circles and placed at set positions. Text is measured so long names wrap or get cut off neatly.</li>
+          <li><strong>PostgreSQL:</strong> <code>asyncpg</code> stores profiles, finished cakes, birthdays and each server's channel settings.</li>
+          <li><strong>Birthday scheduler:</strong> a background loop checks every member's birthday in their own UTC offset, and records when it last sent wishes so nobody gets them twice.</li>
+          <li><strong>One thing at a time:</strong> a lock for each user stops overlapping commands. Prompts time out after 60 seconds and clean up after themselves.</li>
+        </ul>
+      ) },
+    ],
+  },
+];
+
+/* Each entry in PROJECTS has kind 'game' or 'project'; the tabs below filter on it. */
+const CATEGORIES = [
+  { key: 'games', kind: 'game', label: 'Games', icon: 'controller', sub: 'things you can play ♡' },
+  { key: 'other', kind: 'project', label: 'Other Projects', icon: 'book', sub: 'bots, tools & code ♡' },
 ];
 
 function Projects() {
-  const [active, setActive] = useState(PROJECTS[0].id);
-  const project = PROJECTS.find((p) => p.id === active);
+  const [params, setParams] = useSearchParams();
+  const category = CATEGORIES.find((c) => c.key === params.get('tab')) || CATEGORIES[0];
+  const list = PROJECTS.filter((p) => p.kind === category.kind);
+
+  const [picked, setPicked] = useState({});
+  const activeId = picked[category.key] || list[0]?.id;
+  const index = list.findIndex((p) => p.id === activeId);
+  const project = list[index];
+
+  const switchTab = (key) => setParams(key === CATEGORIES[0].key ? {} : { tab: key }, { replace: true });
 
   const pick = (id) => {
-    setActive(id);
+    setPicked((m) => ({ ...m, [category.key]: id }));
     // bring the showcase into view on small screens where the picker stacks
     requestAnimationFrame(() =>
       document.getElementById('showcase-anchor')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
@@ -464,24 +574,56 @@ function Projects() {
     <main className="page projects">
       <h1 className="page-heading">Projects <Pixel name="envelope" size={36} /></h1>
 
-      <nav className="project-picker" aria-label="Choose a project">
-        {PROJECTS.map((p) => (
-          <button
-            key={p.id}
-            className={`stamp picker-card ${active === p.id ? 'active' : ''}`}
-            aria-pressed={active === p.id}
-            onClick={() => pick(p.id)}
-          >
-            <span className="stamp-inner">
-              <img src={p.thumb} alt="" />
-              <span className="picker-name">{p.title} <Pixel name={p.emoji} size={14} /></span>
-            </span>
-          </button>
-        ))}
-      </nav>
+      <div className="category-tabs" role="tablist" aria-label="Project type">
+        {CATEGORIES.map((c) => {
+          const count = PROJECTS.filter((p) => p.kind === c.kind).length;
+          const on = c.key === category.key;
+          return (
+            <button
+              key={c.key}
+              role="tab"
+              aria-selected={on}
+              className={`category-tab ${on ? 'active' : ''}`}
+              onClick={() => switchTab(c.key)}
+            >
+              <Pixel name={c.icon} size={18} /> {c.label} <span className="category-count">{count}</span>
+            </button>
+          );
+        })}
+      </div>
 
-      <div id="showcase-anchor" />
-      <Showcase key={project.id} p={project} />
+      <div className="category-sheet" role="tabpanel">
+        <p className="page-sub category-sub">{category.sub}</p>
+
+        {list.length === 0 ? (
+          <Box title="coming soon" deco="sparkle" tone="lilac" pattern="dots" className="category-empty">
+            <p>New projects are on the way. Check back soon! <Pixel name="cupcake" size={16} /></p>
+          </Box>
+        ) : (
+          <>
+            {list.length > 1 && (
+              <nav className={`project-picker count-${Math.min(list.length, 4)}`} aria-label={`Choose a ${category.kind}`}>
+                {list.map((p) => (
+                  <button
+                    key={p.id}
+                    className={`stamp picker-card ${activeId === p.id ? 'active' : ''}`}
+                    aria-pressed={activeId === p.id}
+                    onClick={() => pick(p.id)}
+                  >
+                    <span className="stamp-inner">
+                      <img src={p.thumb} alt="" />
+                      <span className="picker-name">{p.title} <Pixel name={p.emoji} size={14} /></span>
+                    </span>
+                  </button>
+                ))}
+              </nav>
+            )}
+
+            <div id="showcase-anchor" />
+            <Showcase key={project.id} p={project} n={index + 1} total={list.length} />
+          </>
+        )}
+      </div>
     </main>
   );
 }
