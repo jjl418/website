@@ -1,102 +1,67 @@
-import '../../../App';
-import './Art.css';
 import React, { useState } from 'react';
-import next_icon from '../../../images/decor/next_icon.png';
-import prev_icon from '../../../images/decor/prev_icon.png';
+import './Art.css';
+import { Lace } from '../../ui';
+
+const ART = {
+  '2D art 🖍️': [
+    { src: require('../../../images/art_images/hand study.png'), title: 'Hand study' },
+    { src: require('../../../images/art_images/anime face.jpg'), title: 'Face study' },
+    { src: require('../../../images/art_images/character.jpg'), title: 'Character' },
+    { src: require('../../../images/project2_images/mb_gameplay.png'), title: 'Monster Bartender scene' },
+  ],
+  '3D art 🧊': [
+    { src: require('../../../images/art_images/room.png'), title: 'Room' },
+  ],
+};
 
 function Art() {
+  const tabs = Object.keys(ART);
+  const [tab, setTab] = useState(tabs[0]);
+  const [open, setOpen] = useState(null);
 
-  const [activeTab, setActiveTab] = useState(1);
+  return (
+    <main className="page art">
+      <h1 className="page-heading">Art Gallery 🎨</h1>
+      <p className="page-sub">˚‧｡⋆ click any piece to see it bigger ⋆｡‧˚</p>
 
-  const handleTabClick = (tabNumber) => {
-    setActiveTab(tabNumber);
-  };
+      <div className="art-tabs" role="tablist">
+        {tabs.map((t) => (
+          <button
+            key={t}
+            role="tab"
+            aria-selected={tab === t}
+            className={`btn ${tab === t ? 'active' : 'ghost'}`}
+            onClick={() => setTab(t)}
+          >
+            {t}
+          </button>
+        ))}
+      </div>
 
-  //2D ART
-  const [currentIndex, setCurrentIndex] = useState(0); //index for p1_images list
-  const art_images = [
-    require('../../../images/art_images/hand study.png'),
-    require('../../../images/art_images/anime face.jpg'),
-    require('../../../images/art_images/character.jpg'),
-    require('../../../images/project2_images/mb_gameplay.png'),
-  ];
-  const nextArtImage = () => {
-    setCurrentIndex((prevIndex) => (prevIndex === art_images.length - 1 ? 0 : prevIndex + 1));
-  };
-  const prevArtImage = () => {
-    setCurrentIndex((prevIndex) => (prevIndex === 0 ? art_images.length - 1 : prevIndex - 1));
-  };
+      <div className="art-grid">
+        {ART[tab].map((a) => (
+          <button key={a.title} className="frame art-piece" onClick={() => setOpen(a)}>
+            <img src={a.src} alt={a.title} loading="lazy" />
+            <span className="art-title">{a.title}</span>
+          </button>
+        ))}
+      </div>
 
-  //3D ART
-  const [currentIndex1] = useState(0); 
-  const threeD_art_images = [
-    require('../../../images/art_images/room.png'),
-  ];
-  // const next3DArtImage = () => {
-  //   setCurrentIndex1((prevIndex) => (prevIndex === threeD_art_images.length - 1 ? 0 : prevIndex + 1));
-  // };
-
-  // const prev3DArtImage = () => {
-  //   setCurrentIndex1((prevIndex) => (prevIndex === 0 ? threeD_art_images.length - 1 : prevIndex - 1));
-  // };
-
-    return (
-    <>
-        <div className = "projects-background-2">
-          <div className = "art-tab-container">
-            <div className = "art-tab">
-              <button className = {activeTab === 1 ? 'active' : ''} onClick={() => handleTabClick(1)}>
-                <h1 className = "art-tab-caption">
-                  2D-art
-                </h1>
-              </button>
-              
-              <button className = {activeTab === 2 ? 'active' : ''} onClick={() => handleTabClick(2)}>
-                <h1 className = "art-tab-caption">
-                  3D-art
-                </h1>
-              </button>
+      {open && (
+        <div className="lightbox" onClick={() => setOpen(null)} role="dialog" aria-label={open.title}>
+          <figure className="box lightbox-inner" onClick={(e) => e.stopPropagation()}>
+            <div className="box-title">
+              <span>{open.title}</span>
+              <button className="lightbox-close" onClick={() => setOpen(null)} aria-label="Close">✕</button>
             </div>
-
-
-            <div className = "art-tab-layout">
-              <div className = "tab-content">
-                {activeTab === 1 && 
-                <div className= "art-content">
-                  <button className = 'next-button-art' onClick= {nextArtImage}>
-                      <img src = {next_icon} className = "next-icon" alt = ""/>
-                  </button>
-                  
-                  <button className = 'prev-button-art' onClick= {prevArtImage}>
-                    <img src = {prev_icon} className = "prev-icon" alt = ""/>
-                  </button>
-                  
-                  <div className = "art-container">
-                    <img src = {art_images[currentIndex]} className = "art-image" alt = ""/>
-                  </div>
-                </div>}
-
-                {activeTab === 2 && 
-                <div className = "art-content">
-                  {/* <button className = 'next-button-art' onClick= {next3DArtImage}>
-                    <img src = {next_icon} className = "next-icon" alt = ""/>
-                  </button>
-
-                  <button className = 'prev-button-art' onClick= {prev3DArtImage}>
-                    <img src = {prev_icon} className = "prev-icon" alt = ""/>
-                  </button> */}
-                  <div className = "art-container">
-                    <img src = {threeD_art_images[currentIndex1]} className = "art-image" alt = ""/>
-                  </div>
-                  
-                </div>}
-              </div>
-            </div>
-
-          </div>
+            <img src={open.src} alt={open.title} />
+          </figure>
         </div>
-    </>
-    );
+      )}
+
+      <Lace />
+    </main>
+  );
 }
-  
+
 export default Art;

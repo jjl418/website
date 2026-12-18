@@ -1,7 +1,8 @@
 import './App.css';
-import React from 'react';
-import { HashRouter as Router, Routes, Route } from 'react-router-dom';
+import React, { useEffect } from 'react';
+import { HashRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
+import { Footer } from './components/ui';
 import Home from './components/pages/home/Home';
 import Projects from './components/pages/projects/Projects';
 import Art from './components/pages/art/Art';
@@ -10,6 +11,12 @@ import AboutMe from './components/pages/aboutme/AboutMe';
 import CreamistryGame from './components/pages/arcade/CreamistryGame';
 // import MonsterGame from './components/pages/arcade/MonsterGame';
 import './fonts/MS_Sans_Serif_Bold.ttf';
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
+  return null;
+}
+
 function App() {
   return (
       // <header className="App-header">
@@ -21,6 +28,7 @@ function App() {
       
       <Router>
         {/* <TabReload /> */}
+        <ScrollToTop />
         <Navbar />
         <Routes>
           {/* <Route path ='/' exact component={Home}/> */}
@@ -32,6 +40,7 @@ function App() {
           <Route path = '/creamistry' element = {<CreamistryGame/>} />
           {/* <Route path = '/monster-bartender' element = {<MonsterGame/>} /> */}
         </Routes>
+        <Footer />
       </Router>
   );
 }

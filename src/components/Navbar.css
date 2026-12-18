@@ -1,329 +1,98 @@
-html, body { /*KEEP*/
-  margin: 0;
-  background:#fdb4e5;
-  /* background: red; */
-  width: 100%;
-  /* overflow: hidden; */
-  /* display: flex; */
-  /* overflow: scroll */
-  
-  
+.navbar {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 50;
+  height: var(--nav-h);
+  background: rgba(255, 240, 247, 0.92);
+  backdrop-filter: blur(6px);
 }
 
-.navbar { /*KEEP*/
-   /*DELETEEEEEEEEEEEEEE*/
-  width: 100%;
-	background: #fff;
-	filter: contrast(1);
-	--mask: linear-gradient(red, #{rgba(#000, .30)});
-  /*DELETEEEEEEEEEEEEEE*/
+/* scalloped lace edge under the bar */
+.navbar::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -10px;
+  height: 10px;
+  background: radial-gradient(circle at 8px 0, rgba(255, 240, 247, 0.92) 7px, transparent 7.5px) 0 0 / 16px 10px repeat-x;
+  pointer-events: none;
+}
 
+.navbar::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-bottom: 2px dotted var(--pink-300);
+}
 
-    align-items: center;
-    background: #0fbec1;
-    display: flex;
-    height: 40px;
-    position: fixed; 
-   
-    z-index: 5;
-    padding: none;
-    margin: none;
-    border: solid 2.3px;
-    border-top: #0fbec1;
-    border-right: #0fbec1;
-    border-left:#0fbec1;
-    background-image: linear-gradient(to right, #939ed8 , #6561e9);
+.navbar-box {
+  max-width: var(--maxw);
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 clamp(14px, 4vw, 32px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
 
-   
-    /*DELETEEEEEE*/
-    &::before {
-      position: absolute;
-      top: 0; right: 0; bottom: 0; left: 0;
-      background: 
-        radial-gradient(#97a8fd, transparent) 0 0/ 0.3em 0.3em space;
-      -webkit-mask: var(--mask);
-          mask: var(--mask);
-      content: '';
-    }
-      /*DELETEEEEEE*/
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  font-family: var(--font-script);
+  font-size: clamp(1.4rem, 4vw, 1.9rem);
+  color: var(--pink-400);
+  text-shadow:
+    1.5px 1.5px 0 #fff, -1.5px 1.5px 0 #fff, 1.5px -1.5px 0 #fff, -1.5px -1.5px 0 #fff,
+    3px 3px 0 var(--outline);
+  white-space: nowrap;
+}
+
+.navbar-brand:hover { color: var(--pink-500); }
+
+.navbar-heart { width: 26px; height: 26px; image-rendering: pixelated; transition: transform 0.2s; }
+.navbar-brand:hover .navbar-heart { transform: scale(1.2) rotate(-10deg); }
+
+.nav-menu { display: flex; gap: 10px; list-style: none; }
+
+.nav-link { min-width: 84px; }
+
+.nav-link.active {
+  background: var(--pink-500);
+  color: #fff;
+  text-shadow: 1px 1px 0 var(--outline);
+  box-shadow: inset 0 -3px 0 var(--pink-700), 2px 2px 0 var(--outline);
+}
+
+.menu-icon { display: none; padding: 6px 8px; }
+
+@media (max-width: 760px) {
+  .menu-icon { display: inline-flex; }
+
+  .nav-menu {
+    position: fixed;
+    top: var(--nav-h);
+    left: 12px;
+    right: 12px;
+    flex-direction: column;
+    gap: 10px;
+    padding: 18px;
+    background: var(--paper);
+    border: 2px solid var(--pink-300);
+    border-radius: var(--radius);
+    box-shadow: 0 0 0 4px #fff, 0 12px 30px rgba(217, 70, 143, 0.25);
+    opacity: 0;
+    transform: translateY(-10px);
+    pointer-events: none;
+    transition: opacity 0.2s, transform 0.2s;
   }
 
-  .navbar-box { /*KEEP*/
-    align-items: center;
-    display: flex;
-    height: 40px;
-    /* background-color: #6561e9; */
-    /* align-items: ; */
-  }
+  .nav-menu.open { opacity: 1; transform: none; pointer-events: auto; }
 
-  .navbar-initials { /*KEEP*/
-    align-self: center;
-    -webkit-text-stroke-width: 1px;
-    -webkit-text-stroke-color:#0c0c0c;
-    color: #fff;
-    cursor: pointer;
-    display: flex;
-    font-family: "MSSansSerifBold";
-    font-size: 2rem;
-    font-weight: bold;
-    justify-self: start;
-    margin-left: 20px;
-    text-decoration: none;
-    width: 90px;
-    /* background-color:red; */
-  }
-
-  .logo
-  {
-    position: sticky;
-    width: 40px;
-    height: 40px;
-    margin-left: 5px;
-    /* background-color: #6561e9; */
-    
-  }
-
-  .nav-menu { /*KEEP*/
-    display: grid;
-    grid-gap: 10px;
-    grid-template-columns: repeat(4, auto);
-    justify-content: end;
-    list-style: none;
-    width: 60vw; /* may need to change later */
-    /* padding-right: 4px; */
-    height: 40px;
-    align-items: end;
-    border: 1px solid rgba(0, 0, 0, 0);
-    white-space: nowrap;
-  }
-  
-  .nav-menu-item {
-    background: #fdb4e5;
-    
-    height: 30px; 
-    align-items: end;
-    border-radius: 5px 5px 0 0;
-    border-left: rgb(255, 255, 255);
-    border-top: rgb(255, 255, 255);
-    border-bottom: #fdb4e5;
-    border-right: #d578b6;
-    border-style: solid;
-    box-shadow: -1.5px -1.5px #000000, 2px -2px #000000, -2px 0px #000000,
-    2px 0px #000000, 0 -2px #000000;
-
-    /* z-index: 5; */
-    /* overflow: hidden; */
-    /* white-space: nowrap; */
-    
-  }
-  
-  .nav-menu-link 
-  {
-    align-items: center;
-    color: hsl(0, 0%, 16%);
-    display: flex;
-    font-family: monospace;
-    font-size: 1.2rem;
-    justify-content: center;
-    text-decoration: none;
-    border-radius: 5px 5px 0 0;
-    height: 32px; 
-    /* align-self: end; */
-    width: 180px;
-  }
-  
-  .nav-menu-link:hover { 
-    background: #f4a5d9;
-    transition: all 0.2s ease-out;
-    /* height: 32px; */
-  }
-  
-  .nav-menu-about {
-    align-items: center;
-    color: #cc58a8;
-    display: flex;
-    font-family: "MSSansSerifBold";
-    font-size: 1rem;
-    justify-content: center;
-    border-radius: 5px 5px 0 0;
-    height: 32px; 
-    align-self: end;
-    width: 180px;
-  }
-
-  .nav-menu-about:hover {
-    background: #f4a5d9;
-    transition: all 0.2s ease-out;
-  }
-
-  .menu-icon {
-    display: none;
-  }
-
-  /* .item-inactive
-  {
-    background: #a88d15;
-    clip-path: polygon(100% 0, 90% 0, 100% 100%, 0 100%, 0.5% 0);
-    height: 54px; 
-    -webkit-clip-path: polygon(100% 0, 90% 0, 100% 100%, 0 100%, 0.5% 0);
-    width: 180px;
-  } */
-
-  /* CSS for readjusting UI for mobile device */
-  @media screen and (max-width: 1080px) { /*used to be 960px*/
-     /* .navbar {
-      position: relative;
-    }  */
-
-    .nav-menu {
-      
-      flex-direction: column;
-      width: 100%;
-      position: fixed;
-      /* top: 42px; */
-      top: 42px;
-      height: 500px;
-      left: -100%;
-      opacity: 1;
-      /* transition: all 0.5s ease; */
-      margin: none;
-      border: none;
-      background-image: linear-gradient(#a5a3fc , rgb(255, 141, 225));
-      /* background-color: rgb(175, 158, 253); */
-      justify-content: center;
-      display: flex;
-      justify-self: center;
-      box-shadow: 0px 2.4px #000000;
-
-      /* &::before {
-        position: absolute;
-        top: 0; right: 0; bottom: 0; left: 0;
-        background: 
-          radial-gradient(#b1baef, transparent) 0 0/ 0.3em 0.3em space;
-        -webkit-mask: var(--mask);
-            mask: var(--mask);
-        content: '';
-      } */
-      
-    }
-  
-    .nav-menu.open {
-      /* position: sticky; */
-      margin: none;
-      left: 0;
-      opacity: 1;
-      /* transition: all 0.5s ease; */
-      z-index: 1;
-      padding: none;
-      position: fixed;
-    }
-
-    .nav-menu-item {
-      border-radius: 5px 5px 5px 5px;
-      vertical-align: middle;
-      background: none;
-      clip-path: none;
-      -webkit-clip-path: none;
-      width: 180px;
-      margin: none;
-      padding: none;
-      background-color: #ffd8e7;
-      align-self: center;
-      justify-content: center;
-      display: flex;
-      height: 50px;
-      /* height: 8%; */
-      border-left: #f4a8d2;
-      border-top: rgb(255, 255, 255);
-      border-bottom: rgb(231, 113, 156);
-      border-right: #e48fb9;
-      border-style: solid;
-      box-shadow: -2px -2px #000000, 2px -2px #000000, -2px 0px #000000,
-      2px 0px #000000, 0 -2px #000000, 2px 2px #000000, 0px 2px #000000;
-    }
-
-    .nav-menu-link {
-      border-radius: 5px 5px 5px 5px;
-      /* width: 300px; */
-      width: 100%;
-      display: flex;
-      margin: none;
-      align-items: center;
-      font-weight: bold;
-      font-family: MSSansSerifBold;
-      text-shadow: #ffffff 1.5px 1.5px;
-      color: rgb(231, 113, 156);
-      clip-path: none;
-      font-size: 1.2rem;
-      -webkit-clip-path: none;
-      height: 50px;
-    }
-  
-    .nav-menu-link:hover {
-      background: #eba8b992;
-      color:  rgb(206, 108, 144);
-      text-shadow: #fbdee5 1.5px 1.5px;
-    }
-  
-    .navbar-initials {
-      align-items: center;
-      color: #fff;
-      cursor: pointer;
-      display: flex;
-      font-family: "MSSansSerifBold";
-      font-size: 2rem;
-      font-weight: bold;
-      justify-self: start;
-      margin-left: 20px;
-      text-decoration: none;
-      /* width: 20vw; */
-      width: 90px;
-      -webkit-text-stroke-width: 1px;
-      -webkit-text-stroke-color:#0c0c0c;
-    }
-  
-    .menu-icon {
-      color: #fff;
-      /* font-weight: bolder; */
-      height: 30px;
-      /* background-color: aquamarine; */
-      display: block;
-      position: absolute;
-      top: 0;
-      right: 0;
-      transform: translate(-100%, 20%);
-      font-size: 1.8rem;
-      cursor: pointer;
-    }
-  
-    .nav-menu-about {
-      text-align: center;
-      height: 50px;
-      width: 100%;
-      display: flex;
-      border-radius: 5px 5px 5px 5px;
-      clip-path: none;
-      height: none; 
-      -webkit-clip-path: none;
-      text-shadow: #fffcfc 1.5px 1.5px;
-      color: rgb(231, 113, 156);
-      font-size: 1.2rem;
-    }
-  
-    .nav-menu-about:hover {
-      background: #eba8b992;
-      color:  rgb(206, 108, 144);
-      text-shadow: #fbdee5 1.5px 1.5px;
-      transition: 250ms;
-    }
-  }
-
-  /* @media screen and (max-width: 1080px) and (max-height: 450px) {
-    .nav-menu {
-      background: red;
-      
-    }
-  } */
-
-
- 
+  .nav-link { width: 100%; padding: 12px; font-size: 0.95rem; }
+}

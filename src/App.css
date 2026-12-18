@@ -1,19 +1,299 @@
-* {
+@font-face {
+  font-family: "MSSansSerif";
+  src: local("MS_Sans_Serif"), url("./fonts/MS_Sans_Serif.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "MSSansSerifBold";
+  src: local("MS_Sans_Serif_Bold"), url("./fonts/MS_Sans_Serif_Bold.ttf") format("truetype");
+}
+
+/* ============ Theme tokens ============ */
+:root {
+  --bg: #ffdcec;
+  --paper: #fff6fa;
+  --pink-50: #fff0f7;
+  --pink-100: #ffe1ef;
+  --pink-200: #ffc7e1;
+  --pink-300: #ffadd3;
+  --pink-400: #ff8fc7;
+  --pink-500: #f266ad;
+  --pink-600: #d9468f;
+  --pink-700: #a62d6b;
+  --lilac: #d6b8ff;
+  --lilac-500: #a98bea;
+  --ink: #5a2a45;
+  --ink-soft: #8a5a75;
+  --outline: #4a1f38;
+
+  --font-script: "Pacifico", "Brush Script MT", cursive;
+  --font-pixel: "Silkscreen", "MSSansSerifBold", monospace;
+  --font-ui: "MSSansSerif", Tahoma, Verdana, sans-serif;
+  --font-body: Verdana, "Trebuchet MS", Tahoma, sans-serif;
+
+  --nav-h: 64px;
+  --radius: 10px;
+  --maxw: 1180px;
+}
+
+* { padding: 0; margin: 0; }
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  /* pixel heart wallpaper */
+  background-color: var(--bg);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' shape-rendering='crispEdges'%3E%3Cg fill='%23ffc4de'%3E%3Crect x='8' y='10' width='4' height='2'/%3E%3Crect x='14' y='10' width='4' height='2'/%3E%3Crect x='6' y='12' width='14' height='4'/%3E%3Crect x='8' y='16' width='10' height='2'/%3E%3Crect x='10' y='18' width='6' height='2'/%3E%3Crect x='12' y='20' width='2' height='2'/%3E%3C/g%3E%3Cg fill='%23ffffff' opacity='.8'%3E%3Crect x='41' y='38' width='2' height='6'/%3E%3Crect x='39' y='40' width='6' height='2'/%3E%3C/g%3E%3C/svg%3E");
+  min-height: 100vh;
+}
+
+img { max-width: 100%; }
+a { color: var(--pink-600); }
+a:hover { color: var(--pink-700); }
+
+::selection { background: var(--pink-400); color: #fff; }
+:focus-visible { outline: 3px dotted var(--pink-600); outline-offset: 3px; }
+
+/* ============ Page scaffolding ============ */
+.page {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: calc(var(--nav-h) + 36px) clamp(14px, 4vw, 32px) 40px;
+}
+
+.page-heading {
+  font-family: var(--font-script);
+  font-weight: 400;
+  font-size: clamp(2.2rem, 6vw, 3.4rem);
+  line-height: 1.5;
+  color: var(--pink-400);
+  /* white candy outline + dark rim, like the reference title */
+  text-shadow:
+    2px 2px 0 #fff, -2px 2px 0 #fff, 2px -2px 0 #fff, -2px -2px 0 #fff,
+    0 3px 0 #fff, 3px 0 0 #fff, 0 -3px 0 #fff, -3px 0 0 #fff,
+    4px 5px 0 var(--outline);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.page-sub {
+  font-family: var(--font-pixel);
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  margin: 6px 0 28px;
+}
+
+/* ============ Myspace-style box ============ */
+.box {
+  background: var(--paper);
+  border: 2px solid var(--pink-300);
+  border-radius: var(--radius);
+  box-shadow: 0 0 0 4px #fff, 0 0 0 6px var(--pink-200), 0 10px 24px rgba(217, 70, 143, 0.15);
+  overflow: hidden;
+}
+
+.box-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 14px;
+  font-family: var(--font-pixel);
+  font-size: 0.85rem;
+  letter-spacing: 0.03em;
+  color: #fff;
+  text-shadow: 1px 1px 0 var(--pink-600);
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.18) 0 2px, transparent 2px 6px),
+    linear-gradient(to right, var(--pink-300), var(--pink-400));
+  border-bottom: 2px dotted #fff;
+}
+
+.box-title.lilac {
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.18) 0 2px, transparent 2px 6px),
+    linear-gradient(to right, var(--lilac), var(--lilac-500));
+  text-shadow: 1px 1px 0 #7b5cc4;
+}
+
+.box-deco { letter-spacing: 2px; font-family: var(--font-body); }
+
+.box-body { padding: 18px 20px; }
+
+/* ============ Buttons ============ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 16px;
+  font-family: var(--font-pixel);
+  font-size: 0.85rem;
+  color: var(--outline);
+  text-decoration: none;
+  background: var(--pink-300);
+  border: 2px solid var(--outline);
+  border-radius: 4px;
+  box-shadow: inset 0 -3px 0 var(--pink-500), inset 0 2px 0 #ffe0f0, 2px 2px 0 var(--outline);
+  cursor: pointer;
+  transition: transform 0.08s, box-shadow 0.08s, background 0.15s;
+}
+
+.btn:hover { background: var(--pink-200); color: var(--outline); transform: translateY(-1px); }
+.btn:active { transform: translate(2px, 2px); box-shadow: inset 0 -3px 0 var(--pink-500); }
+
+.btn.ghost { background: #fff; box-shadow: inset 0 -3px 0 var(--pink-200), 2px 2px 0 var(--outline); }
+.btn.lilac { background: var(--lilac); box-shadow: inset 0 -3px 0 var(--lilac-500), 2px 2px 0 var(--outline); }
+
+/* ============ Stamp (perforated edge) ============ */
+.stamp {
+  padding: 8px;
+  background:
+    radial-gradient(circle at 5px 5px, transparent 3px, #fff 3.5px) -5px -5px / 10px 10px;
+  filter: drop-shadow(0 3px 4px rgba(217, 70, 143, 0.25));
+}
+
+.stamp-inner {
+  border: 2px dashed var(--pink-300);
+  background: var(--pink-50);
+  height: 100%;
+}
+
+/* ============ Sparkly photo frame ============ */
+.frame {
+  position: relative;
+  padding: 8px;
+  background: #fff;
+  border: 3px dotted var(--pink-400);
+  border-radius: 14px;
+  box-shadow: 0 0 0 4px var(--pink-200), 0 0 18px rgba(255, 143, 199, 0.6);
+}
+
+.frame::before, .frame::after {
+  position: absolute;
+  font-size: 1.3rem;
+  color: #fff;
+  text-shadow: 0 0 6px var(--pink-500);
+  pointer-events: none;
+}
+.frame::before { content: "✦"; top: -14px; left: -10px; }
+.frame::after { content: "✧"; bottom: -14px; right: -8px; }
+
+.frame img, .frame video { display: block; width: 100%; border-radius: 8px; }
+
+/* ============ Chips / tags ============ */
+.chips { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; }
+
+.chips li {
+  padding: 2px 10px;
+  font-size: 0.8rem;
+  background: #fff;
+  color: var(--pink-600);
+  border: 1.5px solid var(--pink-300);
+  border-radius: 999px;
+}
+
+/* ============ Lace + bows divider ============ */
+.lace {
+  position: relative;
+  height: 46px;
+  margin: 36px 0;
+  background:
+    radial-gradient(circle at 10px 0, transparent 9px, #fff 10px, #fff 12px, transparent 13px) 0 100% / 20px 14px repeat-x,
+    linear-gradient(#fff, #fff) 0 22px / 100% 2px no-repeat,
+    radial-gradient(circle, var(--pink-200) 2px, transparent 2.5px) 0 4px / 12px 12px repeat-x;
+}
+
+.lace::after {
+  content: "🎀 ♡ 🎀 ♡ 🎀";
+  position: absolute;
+  left: 50%;
+  top: 6px;
+  transform: translateX(-50%);
+  padding: 0 12px;
+  background: var(--bg);
+  white-space: nowrap;
+  letter-spacing: 6px;
+  color: var(--pink-400);
+}
+
+/* ============ Sticker strip ============ */
+.stickers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  font-size: 1.3rem;
+  line-height: 1;
+  user-select: none;
+}
+
+.stickers span {
+  display: inline-block;
+  filter: drop-shadow(1px 1px 0 #fff) drop-shadow(-1px -1px 0 #fff);
+  transition: transform 0.2s;
+}
+.stickers span:hover { transform: translateY(-4px) rotate(-8deg) scale(1.15); }
+
+/* ============ Carousel ============ */
+.carousel { display: flex; flex-direction: column; gap: 10px; }
+
+.carousel-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  background: var(--pink-50);
+  border: 2px dashed var(--pink-300);
+  border-radius: 8px;
+  padding: 10px;
+  min-height: 220px;
+}
+
+.carousel-stage img { max-height: 520px; width: auto; max-width: 100%; border-radius: 6px; object-fit: contain; }
+
+.carousel-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-family: var(--font-pixel);
+  font-size: 0.75rem;
+  color: var(--ink-soft);
+}
+
+.carousel-dots { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+
+.carousel-dots button {
+  width: 12px;
+  height: 12px;
   padding: 0;
-  margin: 0;
-  z-index: 1;
-  /* width: 100%;
-  height: 100%; */
+  border: 1.5px solid var(--pink-500);
+  border-radius: 50%;
+  background: #fff;
+  cursor: pointer;
+}
+.carousel-dots button[aria-current="true"] { background: var(--pink-400); }
+
+.carousel-caption { font-size: 0.8rem; text-align: center; color: var(--ink-soft); }
+
+/* ============ Footer ============ */
+.footer {
+  text-align: center;
+  padding: 10px 16px 30px;
+  font-family: var(--font-pixel);
+  font-size: 0.75rem;
+  color: var(--ink-soft);
 }
 
-@font-face {
-  font-family: "MSSansSerif";   /*Can be any text*/
-  src: local("MS_Sans_Serif"),
-    url("./fonts/MS_Sans_Serif.ttf") format("truetype");
-}
-
-@font-face {
-  font-family: "MSSansSerifBold";   /*Can be any text*/
-  src: local("MS_Sans_Serif_Bold"),
-    url("./fonts/MS_Sans_Serif_Bold.ttf") format("truetype");
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
 }

@@ -1,33 +1,34 @@
-// import React, { Suspense } from "react";
-import '../../../App';
+import { useTypewriter, Cursor } from 'react-simple-typewriter';
+import { Stickers } from '../../ui';
 import './Heading.css';
-import { useTypewriter, Cursor } from "react-simple-typewriter";
+
+const STICKERS = ['🎀', '🍓', '🧁', '💗', '🍰', '⭐', '🍬', '🌸', '💌', '🎮', '🍡', '✨', '🐰', '🎀'];
 
 function Heading() {
-    const [text] = useTypewriter({
-        words: ["Hi, I'm Julianne Lee"],
-        loop: {},
-        typeSpeed: 100
-    });
+  const [text] = useTypewriter({
+    words: ["Hi, I'm Julianne Lee"],
+    loop: 0,
+    typeSpeed: 90,
+    deleteSpeed: 45,
+    delaySpeed: 2200,
+  });
 
-    
-    return (
-      <>
-        <div className= "home-background">
-            <div className= "message">
-                <h1>
-                    <span style = {{fontWeight: 'bold'}}>
-                        {text}
-                    </span>
-                    <span style = {{color: 'white'}}>
-                        <Cursor cursorStyle ='|' />
-                    </span>
-                </h1>
-            </div>
+  return (
+    <main className="page home">
+      <div className="home-hero">
+        <h1 className="page-heading home-title">
+          {text}
+          <Cursor cursorStyle="♡" />
+        </h1>
+        <p className="home-tagline">⋆˚✿˖° game developer &amp; tech artist °˖✿˚⋆</p>
+        <Stickers items={STICKERS} className="home-stickers" />
+        <div className="home-cake" aria-hidden="true">
+          <span className="home-cake-big">🎂</span>
+          <span className="home-cake-pop">🍭</span>
         </div>
-        
-      </>
-    );
-  }
-  
-  export default Heading;
+      </div>
+    </main>
+  );
+}
+
+export default Heading;
